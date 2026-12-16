@@ -1,26 +1,411 @@
-《远航奇旅》隐私政策 / Privacy Policy for Voyage Adventure
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="《远航奇旅》（Voyage Adventure）隐私政策与技术支持页面 / Privacy Policy & Support">
+  <title>《远航奇旅》隐私政策与技术支持 · Voyage Adventure</title>
+  <style>
+    :root {
+      --bg-paper: #f6f1e7;
+      --bg-card: #fcf9f2;
+      --ink-primary: #241e19;
+      --ink-secondary: #5a5045;
+      --ink-muted: #84786a;
+      --gold: #b48a4e;
+      --gold-soft: rgba(180, 138, 78, 0.24);
+      --vermilion: #a83329;
+      --indigo: #233b52;
+      --shadow: 0 14px 36px rgba(42, 31, 18, 0.08);
+    }
 
-生效日期 / Effective Date：2026 年 12 月 16 日  
-开发者 / Developer：Dan Li
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-中文版
+    html {
+      scroll-behavior: smooth;
+    }
 
-感谢您游玩《远航奇旅》（Voyage Adventure）。我们高度重视您的隐私安全，特此向您说明本应用的隐私处理原则：
+    body {
+      background-color: var(--bg-paper);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(180, 138, 78, 0.09), transparent 36%),
+        radial-gradient(circle at 88% 85%, rgba(35, 59, 82, 0.07), transparent 40%);
+      color: var(--ink-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+      padding: 36px 16px 64px;
+    }
 
-1. 不收集个人数据：《远航奇旅》是一款纯单机离线休闲游戏。本应用不会收集、存储、上传、出售或与任何第三方共享您的姓名、邮箱、位置信息、通讯录、设备标识符或任何个人身份信息。
-2. 本地数据存储：您的游戏进度、语言偏好、旅行金余额及船猫「镇仓狸奴」互动记录均仅保存在您的本机设备中，卸载应用后将随之清除。
-3. 本地通知权限：若您主动开启「镇仓狸奴饿了提醒」，本应用仅在您的设备本地触发提醒通知，不连接任何远程推送服务器，您可随时在游戏设置或 iOS 系统设置中关闭。
-4. 无广告与第三方追踪：本应用不含第三方广告 SDK、不含跨应用追踪功能，适合 4 岁及以上全年龄段玩家安心体验。
-5. 联系我们：如对本游戏或本隐私政策有任何疑问，请通过本技术支持页面或开发者支持邮箱与我们联系。
+    .page-shell {
+      max-width: 820px;
+      margin: 0 auto;
+    }
 
-────────
+    .scroll-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-soft);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
 
-English Version
+    .scroll-card::before {
+      content: "";
+      display: block;
+      height: 5px;
+      background: linear-gradient(90deg, var(--indigo), var(--gold), var(--vermilion));
+    }
 
-Thank you for playing Voyage Adventure. We respect your privacy and are committed to protecting it:
+    .hero {
+      padding: 44px 40px 32px;
+      text-align: center;
+      border-bottom: 1px solid var(--gold-soft);
+      background: linear-gradient(180deg, rgba(180, 138, 78, 0.06) 0%, rgba(252, 249, 242, 0) 100%);
+    }
 
-1. No Personal Data Collection: Voyage Adventure is an offline single-player game. We do not collect, store, transmit, sell, or share any personal information, location data, contacts, device identifiers, or usage analytics.
-2. Local-Only Storage: Your game progress, language preferences, Voyage Gold balance, and Ship Cat companion data are stored solely on your local device and are removed if you uninstall the app.
-3. Local Notifications: If you choose to enable Ship Cat reminders, notifications are scheduled locally on your device only, without any remote push servers. You may disable them at any time in the in-game Settings or iOS Settings.
-4. No Ads or Tracking: Voyage Adventure contains no third-party advertising SDKs and does not track you across apps or websites. It is safe for all ages (4+).
-5. Contact Us: If you have any questions or support requests regarding Voyage Adventure or this Privacy Policy, please reach out via this support page.
+    .seal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border: 1px solid rgba(168, 51, 41, 0.35);
+      border-radius: 999px;
+      color: var(--vermilion);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      background: rgba(168, 51, 41, 0.05);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    .hero .subtitle {
+      font-size: 16px;
+      color: var(--indigo);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      margin-bottom: 20px;
+    }
+
+    .meta-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 24px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      padding: 10px 20px;
+      border-radius: 10px;
+      background: rgba(180, 138, 78, 0.08);
+    }
+
+    .meta-bar span strong {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    .lang-nav {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .lang-nav a {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 20px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .lang-nav a.btn-primary {
+      background: var(--indigo);
+      color: #ffffff;
+    }
+
+    .lang-nav a.btn-primary:hover {
+      background: #1a2d40;
+    }
+
+    .lang-nav a.btn-outline {
+      border: 1px solid var(--gold);
+      color: var(--ink-primary);
+      background: #ffffff;
+    }
+
+    .lang-nav a.btn-outline:hover {
+      background: rgba(180, 138, 78, 0.12);
+    }
+
+    .content {
+      padding: 36px 44px 44px;
+    }
+
+    .section-block {
+      margin-bottom: 40px;
+    }
+
+    .section-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: var(--vermilion);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+
+    .section-tag.en {
+      background: var(--indigo);
+    }
+
+    .section-header h2 {
+      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif;
+      font-size: 23px;
+      color: var(--ink-primary);
+      font-weight: 700;
+    }
+
+    .intro {
+      color: var(--ink-secondary);
+      font-size: 15.5px;
+      margin-bottom: 22px;
+    }
+
+    .policy-list {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+    }
+
+    .policy-item {
+      background: #ffffff;
+      border: 1px solid rgba(180, 138, 78, 0.22);
+      border-left: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+
+    .policy-item h3 {
+      font-size: 16px;
+      color: var(--ink-primary);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .policy-item p {
+      font-size: 15px;
+      color: var(--ink-secondary);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 42px 0;
+      color: var(--gold);
+      font-size: 14px;
+      letter-spacing: 0.2em;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-soft), transparent);
+    }
+
+    .support-box {
+      margin-top: 36px;
+      padding: 24px 26px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(35, 59, 82, 0.06), rgba(180, 138, 78, 0.09));
+      border: 1px solid var(--gold-soft);
+    }
+
+    .support-box h3 {
+      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif;
+      font-size: 19px;
+      color: var(--indigo);
+      margin-bottom: 10px;
+    }
+
+    .support-box p {
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      margin-bottom: 8px;
+    }
+
+    .support-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 20px 28px;
+      border-top: 1px solid var(--gold-soft);
+      font-size: 13px;
+      color: var(--ink-muted);
+      background: rgba(180, 138, 78, 0.04);
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 16px 10px 40px;
+      }
+
+      .hero {
+        padding: 32px 20px 24px;
+      }
+
+      .hero h1 {
+        font-size: 25px;
+      }
+
+      .content {
+        padding: 26px 20px 32px;
+      }
+
+      .policy-item {
+        padding: 14px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <article class="scroll-card">
+      <header class="hero">
+        <div class="seal-badge">官方声明 · OFFICIAL POLICY</div>
+        <h1>《远航奇旅》隐私政策</h1>
+        <p class="subtitle">Privacy Policy &amp; Support · Voyage Adventure</p>
+
+        <div class="meta-bar">
+          <span><strong>生效日期 / Effective Date：</strong>2026 年 12 月 16 日</span>
+          <span><strong>开发者 / Developer：</strong>Dan Li</span>
+        </div>
+
+        <nav class="lang-nav" aria-label="Language navigation">
+          <a href="#zh" class="btn-primary">简体中文</a>
+          <a href="#en" class="btn-outline">English</a>
+          <a href="#support" class="btn-outline">技术支持 / Support</a>
+        </nav>
+      </header>
+
+      <div class="content">
+        <!-- 中文版 -->
+        <section id="zh" class="section-block">
+          <div class="section-header">
+            <span class="section-tag">中文版</span>
+            <h2>隐私保护声明</h2>
+          </div>
+
+          <p class="intro">
+            感谢您游玩《远航奇旅》（Voyage Adventure）。我们高度重视您的隐私安全，特此向您说明本应用的隐私处理原则：
+          </p>
+
+          <ul class="policy-list">
+            <li class="policy-item">
+              <h3>1. 不收集个人数据</h3>
+              <p>《远航奇旅》是一款纯单机离线休闲游戏。本应用不会收集、存储、上传、出售或与任何第三方共享您的姓名、邮箱、位置信息、通讯录、设备标识符或任何个人身份信息。</p>
+            </li>
+            <li class="policy-item">
+              <h3>2. 本地数据存储</h3>
+              <p>您的游戏进度、语言偏好、旅行金余额及船猫「镇仓狸奴」互动记录均仅保存在您的本机设备中，卸载应用后将随之清除。</p>
+            </li>
+            <li class="policy-item">
+              <h3>3. 本地通知权限</h3>
+              <p>若您主动开启「镇仓狸奴饿了提醒」，本应用仅在您的设备本地触发提醒通知，不连接任何远程推送服务器，您可随时在游戏设置或 iOS 系统设置中关闭。</p>
+            </li>
+            <li class="policy-item">
+              <h3>4. 无广告与第三方追踪</h3>
+              <p>本应用不含第三方广告 SDK、不含跨应用追踪功能，适合 4 岁及以上全年龄段玩家安心体验。</p>
+            </li>
+            <li class="policy-item">
+              <h3>5. 联系我们</h3>
+              <p>如对本游戏或本隐私政策有任何疑问，请通过本技术支持页面或开发者支持邮箱与我们联系。</p>
+            </li>
+          </ul>
+        </section>
+
+        <div class="divider" aria-hidden="true">✦ ✦ ✦</div>
+
+        <!-- English Version -->
+        <section id="en" class="section-block" lang="en">
+          <div class="section-header">
+            <span class="section-tag en">ENGLISH</span>
+            <h2>Privacy Policy</h2>
+          </div>
+
+          <p class="intro">
+            Thank you for playing <strong>Voyage Adventure</strong>. We respect your privacy and are committed to protecting it:
+          </p>
+
+          <ul class="policy-list">
+            <li class="policy-item">
+              <h3>1. No Personal Data Collection</h3>
+              <p>Voyage Adventure is an offline single-player game. We do not collect, store, transmit, sell, or share any personal information, location data, contacts, device identifiers, or usage analytics.</p>
+            </li>
+            <li class="policy-item">
+              <h3>2. Local-Only Storage</h3>
+              <p>Your game progress, language preferences, Voyage Gold balance, and Ship Cat companion data are stored solely on your local device and are removed if you uninstall the app.</p>
+            </li>
+            <li class="policy-item">
+              <h3>3. Local Notifications</h3>
+              <p>If you choose to enable Ship Cat reminders, notifications are scheduled locally on your device only, without any remote push servers. You may disable them at any time in the in-game Settings or iOS Settings.</p>
+            </li>
+            <li class="policy-item">
+              <h3>4. No Ads or Tracking</h3>
+              <p>Voyage Adventure contains no third-party advertising SDKs and does not track you across apps or websites. It is safe for all ages (4+).</p>
+            </li>
+            <li class="policy-item">
+              <h3>5. Contact Us</h3>
+              <p>If you have any questions or support requests regarding Voyage Adventure or this Privacy Policy, please reach out via this support page.</p>
+            </li>
+          </ul>
+        </section>
+
+        <!-- 技术支持与常见问题 -->
+        <section id="support" class="support-box">
+          <h3>技术支持 · App Support</h3>
+          <p><strong>适用平台：</strong>iPhone（iOS）单机离线畅玩，支持简体中文、English、日本語、한국어 四语切换。</p>
+          <p><strong>常见问题：</strong>如需重新开启新航程或管理船猫本地提醒，可在游戏右上角「设置」中随时调整；若对《远航奇旅》有任何建议或协助需求，欢迎联系开发者 <strong>Dan Li</strong>。</p>
+        </section>
+      </div>
+
+      <footer>
+        © 2026 Dan Li · 《远航奇旅》 Voyage Adventure. All rights reserved.
+      </footer>
+    </article>
+  </main>
+</body>
+</html>
